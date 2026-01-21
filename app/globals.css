@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --netflix-red: #E50914;
+  --niaj-black: #141414;
+  --niaj-white: #ffffff;
+  --niaj-gray: #767676;
+}
+
+@theme inline {
+  --color-netflix-red: var(--netflix-red);
+  --color-niaj-black: var(--niaj-black);
+  --color-niaj-white: var(--niaj-white);
+  --color-niaj-gray: var(--niaj-gray);
+  --font-heading: var(--font-bebas);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background: var(--niaj-white);
+  color: var(--niaj-black);
+  font-family: var(--font-body), Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Reset dark mode - we want light mode only */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #141414;
+  }
+}
+
+/* Editable text hover effect */
+.editable {
+  cursor: pointer;
+  transition: outline 0.15s ease;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.editable:hover {
+  outline: 2px dashed var(--netflix-red);
+}
+
+.editable:focus {
+  outline: 2px solid var(--netflix-red);
+}
+
+/* Time slots grid */
+.time-header {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Hide scrollbar but allow scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Event card styles */
+.event-card {
+  min-width: 120px;
+  max-width: 180px;
+}
+
+/* Mobile event card - full width */
+.event-card-mobile {
+  width: 100%;
+}
+
+/* Venue name styles */
+.venue-name {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Schedule heading */
+.schedule-heading {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Logo text styling */
+.logo-text {
+  font-family: var(--font-heading), Arial, sans-serif;
+  line-height: 0.85;
+}
+
+/* Date tab styling */
+.date-tab {
+  font-family: var(--font-heading), Arial, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Export capture area */
+.capture-area {
+  background: white;
+}
+
+/* Hide during export */
+.hide-on-export {
+  transition: opacity 0.2s;
+}
+
+.exporting .hide-on-export {
+  opacity: 0 !important;
+  pointer-events: none;
+}
